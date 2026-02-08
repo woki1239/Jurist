@@ -1,0 +1,1862 @@
+
+<!DOCTYPE html>
+<html lang="sv" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sokrates Juristbyrå AB | Modern Juridik. Personlig Service.</title>
+    <meta name="description" content="Sokrates Juristbyrå erbjuder professionell juridisk rådgivning i Uddevalla. 25+ års erfarenhet inom familjerätt, migrationsrätt, avtalsrätt och mer.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'luxury-black': '#000000',
+                        'luxury-charcoal': '#0A0A0A',
+                        'luxury-obsidian': '#111111',
+                        'luxury-gold': '#D4AF37',
+                        'luxury-gold-light': '#E5C158',
+                        'luxury-cream': '#F5F5F0',
+                        'luxury-silver': '#C0C0C0',
+                    },
+                    fontFamily: {
+                        'serif': ['Cormorant Garamond', 'Georgia', 'serif'],
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* RTL Support */
+        [dir="rtl"] .rtl-flip { transform: scaleX(-1); }
+        
+        /* Luxury Image Filter */
+        .luxury-img {
+            filter: grayscale(100%) contrast(1.2) brightness(0.9);
+            transition: filter 0.5s ease;
+        }
+        .luxury-img:hover {
+            filter: grayscale(60%) contrast(1.1) brightness(0.95) sepia(20%);
+        }
+        
+        /* Gold Gradient Text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #D4AF37 0%, #F4E4BA 50%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Gold Button Gradient */
+        .btn-gold {
+            background: linear-gradient(135deg, #D4AF37 0%, #B8941F 100%);
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            background: linear-gradient(135deg, #E5C158 0%, #D4AF37 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+        }
+        
+        /* Smooth Scroll */
+        html { scroll-behavior: smooth; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0A0A0A; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 4px; }
+        
+        /* Noise Texture Overlay */
+        .noise-overlay::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            border: 2px solid transparent;
+            border-top-color: currentColor;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        /* Fade Animation */
+        .fade-in { animation: fadeIn 0.5s ease forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Star Rating */
+        .star-filled { color: #D4AF37; }
+        .star-empty { color: #333; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4"
+  }
+}
+</script>
+</head>
+<body class="bg-luxury-charcoal text-luxury-cream font-sans antialiased">
+    
+    <!-- Noise Overlay -->
+    <div class="fixed inset-0 noise-overlay pointer-events-none z-50"></div>
+    
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-luxury-charcoal/90 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" onclick="navigate('home'); return false;" class="flex items-center gap-3">
+                    <div class="w-10 h-10 border border-luxury-gold flex items-center justify-center">
+                        <span class="font-serif text-xl text-luxury-gold font-bold">S</span>
+                    </div>
+                    <div>
+                        <span class="font-serif text-lg text-luxury-cream block leading-tight">Sokrates</span>
+                        <span class="text-xs text-luxury-silver uppercase tracking-widest">Juristbyrå</span>
+                    </div>
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#" onclick="navigate('home'); return false;" class="text-sm text-luxury-silver hover:text-luxury-gold transition-colors uppercase tracking-wider">Hem</a>
+                    <a href="#" onclick="navigate('about'); return false;" class="text-sm text-luxury-silver hover:text-luxury-gold transition-colors uppercase tracking-wider">Om Oss</a>
+                    <a href="#" onclick="navigate('services'); return false;" class="text-sm text-luxury-silver hover:text-luxury-gold transition-colors uppercase tracking-wider">Tjänster</a>
+                    <a href="#" onclick="navigate('news'); return false;" class="text-sm text-luxury-silver hover:text-luxury-gold transition-colors uppercase tracking-wider">Nyheter</a>
+                    <a href="#" onclick="navigate('contact'); return false;" class="text-sm text-luxury-silver hover:text-luxury-gold transition-colors uppercase tracking-wider">Kontakt</a>
+                </div>
+              
+                <div class="hidden lg:flex items-center">
+                    <a href="#" onclick="navigate('booking'); return false;" class="btn-gold text-luxury-black px-6 py-3 text-sm font-semibold uppercase tracking-wider">
+                        Boka Rådgivning
+                    </a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="lg:hidden text-luxury-cream">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-luxury-obsidian border-t border-white/5">
+            <div class="px-6 py-4 space-y-2">
+                <a href="#" onclick="navigate('home'); return false;" class="block text-luxury-silver hover:text-luxury-gold py-2">Hem</a>
+                <a href="#" onclick="navigate('about'); return false;" class="block text-luxury-silver hover:text-luxury-gold py-2">Om Oss</a>
+                <a href="#" onclick="navigate('services'); return false;" class="block text-luxury-silver hover:text-luxury-gold py-2">Tjänster</a>
+                <a href="#" onclick="navigate('news'); return false;" class="block text-luxury-silver hover:text-luxury-gold py-2">Nyheter</a>
+                <a href="#" onclick="navigate('contact'); return false;" class="block text-luxury-silver hover:text-luxury-gold py-2">Kontakt</a>
+                <div class="pt-2"></div>
+                <a href="#" onclick="navigate('booking'); return false;" class="block btn-gold text-luxury-black px-4 py-3 text-center font-semibold uppercase">Boka Rådgivning</a>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Main Content Area -->
+    <main id="main-content" class="pt-20">
+        <!-- Content injected by JavaScript -->
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-luxury-black border-t border-white/5 py-16">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 border border-luxury-gold flex items-center justify-center">
+                            <span class="font-serif text-2xl text-luxury-gold font-bold">S</span>
+                        </div>
+                        <div>
+                            <span class="font-serif text-2xl text-luxury-cream block">Sokrates</span>
+                            <span class="text-sm text-luxury-silver uppercase tracking-widest">Juristbyrå AB</span>
+                        </div>
+                    </div>
+                    <p class="text-luxury-silver max-w-md mb-6">Modern juridik med personlig service. Med över 25 års erfarenhet erbjuder vi kvalificerad rådgivning inom familjerätt, migrationsrätt och affärsjuridik.</p>
+                    <div class="flex gap-4">
+                        <a href="tel:0522269142" class="w-10 h-10 border border-white/10 flex items-center justify-center text-luxury-silver hover:border-luxury-gold hover:text-luxury-gold transition-colors">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                        </a>
+                        <a href="mailto:info@sokratesjuristbyra.se" class="w-10 h-10 border border-white/10 flex items-center justify-center text-luxury-silver hover:border-luxury-gold hover:text-luxury-gold transition-colors">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" onclick="navigate('contact'); return false;" class="w-10 h-10 border border-white/10 flex items-center justify-center text-luxury-silver hover:border-luxury-gold hover:text-luxury-gold transition-colors">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-serif text-lg text-luxury-gold mb-6">Snabblänkar</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" onclick="navigate('services'); return false;" class="text-luxury-silver hover:text-luxury-gold transition-colors text-sm">Våra Tjänster</a></li>
+                        <li><a href="#" onclick="navigate('about'); return false;" class="text-luxury-silver hover:text-luxury-gold transition-colors text-sm">Om Oss</a></li>
+                        <li><a href="#" onclick="navigate('booking'); return false;" class="text-luxury-silver hover:text-luxury-gold transition-colors text-sm">Boka Rådgivning</a></li>
+                        <li><a href="#" onclick="navigate('ask'); return false;" class="text-luxury-silver hover:text-luxury-gold transition-colors text-sm">Ställ en Fråga</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact -->
+                <div>
+                    <h4 class="font-serif text-lg text-luxury-gold mb-6">Kontakt</h4>
+                    <ul class="space-y-3 text-sm text-luxury-silver">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-4 h-4 mt-0.5 text-luxury-gold flex-shrink-0"></i>
+                            <span>Östanvindsvägen 4<br>451 61 Uddevalla</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-4 h-4 text-luxury-gold flex-shrink-0"></i>
+                            <span>0522-26 91 42</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="mail" class="w-4 h-4 text-luxury-gold flex-shrink-0"></i>
+                            <span>info@sokratesjuristbyra.se</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-luxury-silver text-sm">&copy; 2024 Sokrates Juristbyrå AB. Alla rättigheter förbehållna.</p>
+                <div class="flex gap-6 text-sm">
+                    <a href="#" onclick="navigate('terms'); return false;" class="text-luxury-silver hover:text-luxury-gold transition-colors">Allmänna Villkor</a>
+                    <a href="#" onclick="navigate('terms'); return false;" class="text-luxury-silver hover:text-luxury-gold transition-colors">Integritetspolicy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application -->
+    <script>
+        // ============== MOCK API LAYER (No Supabase) ==============
+        const mockApi = {
+            // Simulates a network delay
+            delay: (ms) => new Promise(resolve => setTimeout(resolve, ms)),
+
+            // Mocks creating a booking and payment session
+            createBooking: async (payload) => {
+                await mockApi.delay(800);
+                console.log("MOCK: Creating booking with payload:", payload);
+                const bookingId = `mock-booking-${Date.now()}`;
+                return { bookingId };
+            },
+            createPaymentSession: async (payload) => {
+                await mockApi.delay(500);
+                console.log("MOCK: Creating payment session:", payload);
+                if (payload.paymentMethod === 'stripe') {
+                    // Return a fake URL that redirects to a success page
+                    return { url: '#booking-success' }; 
+                }
+                return { message: "Booking updated. Awaiting payment." };
+            },
+            // Mocks saving a contact form submission
+            saveContact: async (data) => {
+                await mockApi.delay(500);
+                console.log("MOCK: Saving contact data:", data);
+                return { error: null };
+            },
+            // Mocks saving a review
+            saveReview: async (data) => {
+                await mockApi.delay(500);
+                console.log("MOCK: Saving review data:", data);
+                return { error: null };
+            },
+            // Mocks saving a question
+            saveQuestion: async (data) => {
+                await mockApi.delay(800);
+                console.log("MOCK: Saving question data:", data);
+                // We don't need to simulate file uploads, just the DB insert.
+                return { error: null };
+            }
+        };
+
+
+        // ============== DATA ==============
+        const services = [
+            { key: 'avtalsratt', title: 'Avtalsrätt', icon: 'file-text', desc: 'Granskning och upprättande av kommersiella och privata avtal.' },
+            { key: 'arbetsratt', title: 'Arbetsrätt', icon: 'briefcase', desc: 'Frågor om anställningsavtal, uppsägningar och arbetsmiljö.' },
+            { key: 'familjeratt', title: 'Familjerätt', icon: 'users', desc: 'Vårdnadstvister, skilsmässa och samboavtal.' },
+            { key: 'fastighetsratt', title: 'Fastighetsrätt', icon: 'home', desc: 'Fel i fastighet, servitut och plan- och byggfrågor.' },
+            { key: 'koprratt', title: 'Köprätt', icon: 'shopping-cart', desc: 'Tvister vid köp av lös egendom mellan privatpersoner eller företag.' },
+            { key: 'straffratt', title: 'Straffrätt', icon: 'gavel', desc: 'Försvar och målsägandebiträde i brottmål.' },
+            { key: 'skadestandsratt', title: 'Skadeståndsrätt', icon: 'shield', desc: 'Krav på ersättning vid personskada eller sakskada.' },
+            { key: 'forvaltningsratt', title: 'Förvaltningsrätt', icon: 'landmark', desc: 'Överklagande av myndighetsbeslut.' },
+            { key: 'bolagsratt', title: 'Bolagsrätt', icon: 'building-2', desc: 'Nybildning, aktieägaravtal och företagsöverlåtelser.' },
+            { key: 'immaterialratt', title: 'Immaterialrätt', icon: 'book-open', desc: 'Skydd av varumärken, patent och upphovsrätt.' },
+            { key: 'fordringsratt', title: 'Fordringsrätt', icon: 'credit-card', desc: 'Inkasso, skuldebrev och obetalda skulder.' },
+            { key: 'processratt', title: 'Processrätt', icon: 'scale', desc: 'Ombud vid rättegångar i tingsrätt och hovrätt.' },
+            { key: 'migrationsratt', title: 'Migrationsrätt', icon: 'globe', desc: 'Uppehållstillstånd, medborgarskap och asylfrågor.' },
+            { key: 'skatteratt', title: 'Skatterätt', icon: 'wallet', desc: 'Skatteplanering och tvister med Skatteverket.' },
+            { key: 'arvsratt', title: 'Arvsrätt', icon: 'scroll-text', desc: 'Testamente, bouppteckning och arvskifte.' },
+            { key: 'bostadsratt', title: 'Bostadsrätt', icon: 'key', desc: 'Tvister med bostadsrättsföreningar.' },
+            { key: 'konsumentratt', title: 'Konsumenträtt', icon: 'user-check', desc: 'Reklamationer och rättigheter enligt konsumentköplagen.' },
+            { key: 'miloratt', title: 'Miljörätt', icon: 'leaf', desc: 'Tillståndsfrågor och miljöfarlig verksamhet.' },
+            { key: 'internationellratt', title: 'Internationell Rätt', icon: 'plane', desc: 'Gränsöverskridande juridiska tvister.' },
+            { key: 'associationsratt', title: 'Associationsrätt', icon: 'users-2', desc: 'Frågor rörande stiftelser, föreningar och bolagsformer.' },
+        ];
+        
+        const serviceDetails = {};
+        services.forEach(s => {
+            serviceDetails[s.key] = {
+                title: s.title,
+                fullDesc: `
+                    <p class="mb-4 text-lg">Vi erbjuder expertis inom ${s.title.toLowerCase()} för att säkerställa att dina intressen tillvaratas. Vår rådgivning är skräddarsydd för just din situation.</p>
+                    <p class="mb-6 text-luxury-silver">Oavsett om det gäller att upprätta ett vattentätt avtal, hantera en anställningstvist eller navigera i en komplex familjerättslig fråga, står vi vid din sida med kunskap och engagemang.</p>
+                    <ul class="list-disc pl-6 space-y-3 text-luxury-silver marker:text-luxury-gold">
+                        <li>Personlig genomgång av ditt ärende</li>
+                        <li>Upprättande och granskning av relevanta dokument</li>
+                        <li>Strategisk rådgivning och framtagning av handlingsplan</li>
+                        <li>Representation vid förhandlingar och i domstol</li>
+                    </ul>
+                    <p class="mt-8 text-lg">Kontakta oss för en inledande konsultation där vi bedömer ditt ärende och diskuterar nästa steg.</p>
+                `
+            };
+        });
+        
+        const newsArticles = [
+            { slug: 'nya-regler-uppehallstillstand-2025', title: 'Nya regler för uppehållstillstånd 2025', excerpt: 'Regeringen har presenterat nya förslag som påverkar arbetskraftsinvandring och familjeåterförening.', date: '2025-01-15', category: 'Migrationsrätt', readTime: '5 min', content: 'Full article content here...' },
+            { slug: 'viktiga-andringar-familjeratten', title: 'Viktiga ändringar i familjerätten', excerpt: 'Nya lagändringar påverkar vårdnadstvister och underhållsbidrag.', date: '2025-01-10', category: 'Familjerätt', readTime: '4 min', content: 'Full article content here...' },
+            { slug: 'fastighetskop-skydd-dolda-fel', title: 'Fastighetsköp: Skyddet mot dolda fel', excerpt: 'Högsta domstolen har avgår ett viktigt mål om köparens rättigheter.', date: '2025-01-05', category: 'Fastighetsrätt', readTime: '6 min', content: 'Full article content here...' },
+            { slug: 'gdpr-uppdatering-foretag', title: 'GDPR-uppdatering för företag', excerpt: 'Nya riktlinjer från Integritetsskyddsmyndigheten påverkar personuppgiftshantering.', date: '2024-12-20', category: 'Affärsjuridik', readTime: '3 min', content: 'Full article content here...' },
+            { slug: 'arvsratt-planera-framtiden', title: 'Arvsrätt: Planera för framtiden', excerpt: 'Ett välformulerat testamente kan spara dina efterlevande både tid och pengar.', date: '2024-12-15', category: 'Arvsrätt', readTime: '5 min', content: 'Full article content here...' },
+            { slug: 'skatteratt-nya-avdragsmojligheter', title: 'Skatterätt: Nya avdragsmöjligheter', excerpt: 'Skatteverket har uppdaterat riktlinjer för avdrag vid hemarbete.', date: '2024-12-10', category: 'Skatterätt', readTime: '4 min', content: 'Full article content here...' },
+        ];
+        
+        const reviews = [
+            { name: 'Maria Lindqvist', role: 'Privatperson', rating: 5, text: 'Yahya hjälpte mig genom en komplicerad arvsprocess med professionalism och empati. Rekommenderas varmt!', date: '2024-12' },
+            { name: 'Anders Svensson', role: 'Företagare', rating: 5, text: 'Vi anlitade Sokrates för vårt företags juridiska behov. Snabb respons, tydliga råd och rimliga priser.', date: '2024-11' },
+            { name: 'Fatima Al-Rashid', role: 'Privatperson', rating: 5, text: 'Som ny i Sverige var jag osäker på migrationsprocessen. Yahya guidade mig genom varje steg med tålamod.', date: '2024-10' },
+            { name: 'Erik Johansson', role: 'Fastighetsägare', rating: 5, text: 'Professionell hantering av vår fastighetstvist. Alltid tillgänglig för frågor.', date: '2024-09' },
+            { name: 'Sofia Bergström', role: 'Privatperson', rating: 5, text: 'Enastående service vid upprättandet av vårt samboavtal. Kommer definitivt att använda Sokrates igen.', date: '2024-08' },
+        ];
+        
+        // ============== STATE ==============
+        let currentPage = 'home';
+        
+        let bookingState = {
+            step: 1,
+            duration: '30',
+            location: 'online',
+            communicationMethod: 'telefon',
+            date: '',
+            time: '',
+            name: '',
+            email: '',
+            phone: '',
+            case_description: '',
+            bookingId: null,
+        };
+
+        let askQuestionState = {
+            step: 1,
+            package: '',
+            name: '',
+            email: '',
+            category: 'Familjerätt',
+            message: '',
+            files: null, // FileList object
+            payment_method: 'swish',
+            terms: false,
+        };
+        
+        // ============== RENDER FUNCTIONS ==============
+        function render() {
+            const main = document.getElementById('main-content');
+            
+            if (currentPage === 'home') {
+                main.innerHTML = renderHome();
+            } else if (currentPage === 'about') {
+                main.innerHTML = renderAbout();
+            } else if (currentPage === 'services') {
+                main.innerHTML = renderServices();
+            } else if (currentPage.startsWith('services/')) {
+                const serviceKey = currentPage.split('/')[1];
+                main.innerHTML = renderServiceDetail(serviceKey);
+            } else if (currentPage === 'booking') {
+                main.innerHTML = renderBooking();
+            } else if (currentPage.startsWith('booking-success')) {
+                 main.innerHTML = renderBookingSuccess();
+            } else if (currentPage === 'ask') {
+                main.innerHTML = renderAskQuestion();
+            } else if (currentPage === 'news') {
+                main.innerHTML = renderNews();
+            } else if (currentPage.startsWith('news/')) {
+                const slug = currentPage.split('/')[1];
+                main.innerHTML = renderNewsArticle(slug);
+            } else if (currentPage === 'contact') {
+                main.innerHTML = renderContact();
+            } else if (currentPage === 'reviews') {
+                main.innerHTML = renderReviews();
+            } else if (currentPage === 'terms') {
+                main.innerHTML = renderTerms();
+            }
+            
+            // Re-initialize Lucide icons
+            lucide.createIcons();
+        }
+        
+        // ============== PAGE COMPONENTS ==============
+        function renderHome() {
+            return `
+            <!-- Hero Section -->
+            <section class="relative min-h-screen flex items-center overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-luxury-charcoal via-luxury-obsidian to-luxury-charcoal"></div>
+                <div class="absolute top-1/4 right-0 w-96 h-96 bg-luxury-gold/5 rounded-full blur-3xl"></div>
+                
+                <div class="relative z-10 w-full px-6 lg:px-12 py-32">
+                    <div class="max-w-7xl mx-auto">
+                        <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                            <div class="fade-in">
+                                <span class="text-luxury-gold text-sm uppercase tracking-[0.3em] mb-6 block">Juristbyrå i Uddevalla</span>
+                                <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl text-luxury-cream leading-tight mb-6">
+                                    Modern <span class="text-gold-gradient italic">Juridik.</span>
+                                </h1>
+                                <h2 class="font-serif text-4xl md:text-5xl text-luxury-gold mb-8">Personlig Service.</h2>
+                                <p class="text-luxury-silver text-lg leading-relaxed mb-10 max-w-lg">
+                                    Sokrates Juristbyrå erbjuder professionell juridisk rådgivning för privatpersoner och företag. Med över 25 års erfarenhet.
+                                </p>
+                                <div class="flex flex-col sm:flex-row gap-4">
+                                    <button onclick="navigate('booking')" class="btn-gold text-luxury-black px-8 py-4 font-semibold uppercase tracking-wider">
+                                        Boka Rådgivning
+                                    </button>
+                                    <button onclick="navigate('services')" class="border border-luxury-gold/50 text-luxury-gold px-8 py-4 uppercase tracking-wider hover:bg-luxury-gold/10 transition-colors">
+                                        Våra Tjänster
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="block mt-10 lg:mt-0 relative">
+                                <div class="relative aspect-[4/5]">
+                                    <img src="https://picsum.photos/seed/portrait1/600/750" alt="Yahya Ibrahim" class="w-full h-full object-cover luxury-img">
+                                    <div class="absolute inset-0 border border-luxury-gold/20"></div>
+                                </div>
+                                <div class="absolute -bottom-6 -left-6 bg-luxury-obsidian border border-luxury-gold/30 p-6">
+                                    <p class="font-serif text-4xl text-luxury-gold mb-1">25+</p>
+                                    <p class="text-xs text-luxury-silver uppercase tracking-widest">Års Erfarenhet</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Services Preview -->
+            <section class="py-24 bg-luxury-obsidian">
+                <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                    <div class="text-center mb-16">
+                        <span class="text-luxury-gold text-sm uppercase tracking-[0.3em] mb-4 block">Våra Tjänster</span>
+                        <h2 class="font-serif text-4xl text-luxury-cream mb-4">Juridisk Expertis inom <span class="text-luxury-gold">Flera Områden</span></h2>
+                        <p class="text-luxury-silver max-w-2xl mx-auto">Vi erbjuder kvalificerad juridisk rådgivning med fokus på dina behov.</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        ${services.slice(0, 8).map(s => `
+                            <div class="bg-luxury-charcoal border border-white/5 p-6 hover:border-luxury-gold/30 transition-all group cursor-pointer" onclick="navigate('services/${s.key}')">
+                                <div class="w-12 h-12 border border-luxury-gold/30 flex items-center justify-center mb-4 group-hover:bg-luxury-gold/10 transition-colors">
+                                    <i data-lucide="${s.icon}" class="w-5 h-5 text-luxury-gold"></i>
+                                </div>
+                                <h3 class="font-serif text-xl text-luxury-cream mb-2 group-hover:text-luxury-gold transition-colors">${s.title}</h3>
+                                <p class="text-luxury-silver text-sm mb-4 line-clamp-2">${s.desc}</p>
+                                <span class="text-luxury-gold text-sm flex items-center gap-2 group-hover:gap-3 transition-all">
+                                    Läs mer <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="text-center mt-12">
+                        <button onclick="navigate('services')" class="border border-luxury-gold text-luxury-gold px-8 py-3 uppercase tracking-wider hover:bg-luxury-gold hover:text-luxury-black transition-all">
+                            Se Alla Tjänster
+                        </button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- About Preview -->
+            <section class="py-24 bg-luxury-charcoal">
+                <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                        <div class="relative order-2 lg:order-1">
+                            <img src="https://picsum.photos/seed/office1/800/800" alt="Kontor" class="w-full aspect-square object-cover luxury-img">
+                            <div class="absolute -bottom-6 -right-6 w-2/3 h-2/3 border border-luxury-gold/20 -z-10"></div>
+                        </div>
+                        <div class="order-1 lg:order-2">
+                            <span class="text-luxury-gold text-sm uppercase tracking-[0.3em] mb-4 block">Om Oss</span>
+                            <h2 class="font-serif text-4xl text-luxury-cream mb-6">En Juristbyrå med <span class="text-luxury-gold">Erfarenhet</span></h2>
+                            <p class="text-luxury-silver leading-relaxed mb-6">
+                                Sokrates Juristbyrå grundades 1998 i Damaskus av Jur.kand. Yahya Ibrahim, som 2022 valde att fortsätta sin verksamhet i Sverige på kontoret i Uddevalla.
+                            </p>
+                            <p class="text-luxury-silver leading-relaxed mb-8">
+                                Med djup kunskap om både svensk och syrisk rätt har vi åtagit oss uppdrag som såväl privat som offentlig försvarare.
+                            </p>
+                            <div class="grid grid-cols-3 gap-6 mb-8">
+                                <div>
+                                    <p class="font-serif text-3xl text-luxury-gold">25+</p>
+                                    <p class="text-xs text-luxury-silver uppercase tracking-wider">År</p>
+                                </div>
+                                <div>
+                                    <p class="font-serif text-3xl text-luxury-gold">1000+</p>
+                                    <p class="text-xs text-luxury-silver uppercase tracking-wider">Klienter</p>
+                                </div>
+                                <div>
+                                    <p class="font-serif text-3xl text-luxury-gold">98%</p>
+                                    <p class="text-xs text-luxury-silver uppercase tracking-wider">Nöjda</p>
+                                </div>
+                            </div>
+                            <button onclick="navigate('about')" class="btn-gold text-luxury-black px-8 py-3 uppercase tracking-wider">
+                                Läs Mer Om Oss
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Reviews Preview -->
+            <section class="py-24 bg-luxury-obsidian">
+                <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                    <div class="text-center mb-16">
+                        <span class="text-luxury-gold text-sm uppercase tracking-[0.3em] mb-4 block">Omdömen</span>
+                        <h2 class="font-serif text-4xl text-luxury-cream">Vad Våra Klienter Säger</h2>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        ${reviews.slice(0, 3).map(r => `
+                            <div class="bg-luxury-charcoal border border-white/5 p-8 relative">
+                                <div class="absolute -top-4 left-8 w-8 h-8 bg-luxury-gold/20 border border-luxury-gold/30 flex items-center justify-center">
+                                    <i data-lucide="quote" class="w-4 h-4 text-luxury-gold"></i>
+                                </div>
+                                <div class="flex gap-1 mb-4">
+                                    ${Array(5).fill().map((_, i) => `<i data-lucide="star" class="w-4 h-4 ${i < r.rating ? 'text-luxury-gold fill-current' : 'text-luxury-charcoal'}"></i>`).join('')}
+                                </div>
+                                <p class="text-luxury-silver italic mb-6">"${r.text}"</p>
+                                <div>
+                                    <p class="text-luxury-cream font-medium">${r.name}</p>
+                                    <p class="text-luxury-gold text-sm">${r.role}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="text-center mt-12">
+                        <button onclick="navigate('reviews')" class="text-luxury-gold hover:text-luxury-gold-light transition-colors flex items-center gap-2 mx-auto">
+                            Se Alla Omdömen <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- CTA Section -->
+            <section class="py-24 bg-luxury-charcoal relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-r from-luxury-gold/5 to-transparent"></div>
+                <div class="max-w-4xl mx-auto px-6 lg:px-12 text-center relative z-10">
+                    <h2 class="font-serif text-4xl md:text-5xl text-luxury-cream mb-6">Låt Oss Hjälpa Dig</h2>
+                    <p class="text-luxury-silver text-lg mb-10">Oavsett vilken juridisk utmaning du står inför, finns vi här för att vägleda dig.</p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="navigate('booking')" class="btn-gold text-luxury-black px-10 py-4 font-semibold uppercase tracking-wider">
+                            Boka Rådgivning
+                        </button>
+                        <button onclick="navigate('ask')" class="border border-luxury-gold text-luxury-gold px-10 py-4 uppercase tracking-wider hover:bg-luxury-gold/10 transition-colors">
+                            Ställ en Fråga
+                        </button>
+                    </div>
+                </div>
+            </section>
+            `;
+        }
+        
+        function renderAbout() {
+            return `
+            <section class="bg-luxury-charcoal">
+                <div class="py-24">
+                    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                        <!-- New Header Section -->
+                        <div class="max-w-4xl mx-auto text-center mb-24">
+                            <span class="text-luxury-gold text-sm uppercase tracking-[0.3em] mb-4 block">OM OSS</span>
+                            <h1 class="font-serif text-5xl md:text-6xl text-luxury-cream mb-6">En juristbyrå med erfarenhet och engagemang</h1>
+                            <p class="text-luxury-silver text-lg max-w-3xl mx-auto">
+                                Sokrates Juristbyrå grundades 1998 i Damaskus av Jur.kand. Yahya Ibrahim, som 2022 valde att fortsätta sin verksamhet i Sverige på kontoret i Uddevalla.
+                            </p>
+                        </div>
+
+                        <!-- Stats Section -->
+                        <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 mb-24 pb-24 border-b border-white/10">
+                            <div class="text-center">
+                                <div class="w-16 h-16 mx-auto mb-4 border border-white/10 flex items-center justify-center">
+                                    <i data-lucide="clock" class="w-8 h-8 text-luxury-gold"></i>
+                                </div>
+                                <p class="font-serif text-4xl text-luxury-cream mb-2">25+</p>
+                                <p class="text-sm text-luxury-silver uppercase tracking-wider">År av erfarenhet</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 mx-auto mb-4 border border-white/10 flex items-center justify-center">
+                                    <i data-lucide="users" class="w-8 h-8 text-luxury-gold"></i>
+                                </div>
+                                <p class="font-serif text-4xl text-luxury-cream mb-2">1000+</p>
+                                <p class="text-sm text-luxury-silver uppercase tracking-wider">Nöjda klienter</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 mx-auto mb-4 border border-white/10 flex items-center justify-center">
+                                    <i data-lucide="gem" class="w-8 h-8 text-luxury-gold"></i>
+                                </div>
+                                <p class="font-serif text-4xl text-luxury-cream mb-2">98%</p>
+                                <p class="text-sm text-luxury-silver uppercase tracking-wider">Framgångsgrad</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 mx-auto mb-4 border border-white/10 flex items-center justify-center">
+                                    <i data-lucide="shield" class="w-8 h-8 text-luxury-gold"></i>
+                                </div>
+                                <p class="font-serif text-4xl text-luxury-cream mb-2">100%</p>
+                                <p class="text-sm text-luxury-silver uppercase tracking-wider">Konfidentialitet</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Story -->
+                        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+                            <div class="grid grid-cols-2 gap-4">
+                                <img src="https://picsum.photos/seed/yahya1/600/800" alt="Yahya Ibrahim" class="w-full aspect-[3/4] object-cover luxury-img col-span-2">
+                                <img src="https://picsum.photos/seed/yahya2/400/400" alt="Profil" class="w-full aspect-square object-cover luxury-img">
+                                <img src="https://picsum.photos/seed/yahya3/400/400" alt="Kontor" class="w-full aspect-square object-cover luxury-img">
+                            </div>
+                            <div>
+                                <p class="text-lg text-luxury-cream leading-relaxed mb-6">
+                                    Som <span class="text-luxury-gold font-semibold">advokat från Syrien</span> och numera <span class="text-luxury-gold font-semibold">jurist i Sverige</span> har jag under mer än 25 år arbetat med att hjälpa människor navigera genom komplexa juridiska utmaningar.
+                                </p>
+                                <p class="text-luxury-silver leading-relaxed mb-6">
+                                    Min resa började i Damaskus, där jag grundade Sokrates Juristbyrå 1998. Med djup kunskap om syrisk rätt — som i många avseenden bygger på fransk rättstradition — har jag åtagit mig uppdrag som såväl privat som offentlig försvarare.
+                                </p>
+                                <p class="text-luxury-silver leading-relaxed mb-8">
+                                    2022 valde jag att fortsätta min verksamhet här i Sverige. Visionen har alltid varit densamma: att skapa ett företag med en tydlig och särpräglad kultur.
+                                </p>
+                                
+                                <!-- Quote -->
+                                <div class="border-l-2 border-luxury-gold pl-6 py-4 mb-8">
+                                    <p class="font-serif text-2xl text-luxury-cream italic">
+                                        "Jag tror på att bygga <span class="text-luxury-gold">långsiktiga relationer</span> med mina klienter — inte bara att lösa ett problem, utan att vara en pålitlig rådgivare genom livets alla skeenden."
+                                    </p>
+                                </div>
+                                
+                                <!-- Languages -->
+                                <div class="flex flex-wrap gap-3">
+                                    <span class="px-4 py-2 bg-luxury-obsidian border border-white/10 text-luxury-cream text-sm">Svenska <span class="text-luxury-gold">(Flytande)</span></span>
+                                    <span class="px-4 py-2 bg-luxury-obsidian border border-white/10 text-luxury-cream text-sm">Arabiska <span class="text-luxury-gold">(Modersmål)</span></span>
+                                    <span class="px-4 py-2 bg-luxury-obsidian border border-white/10 text-luxury-cream text-sm">Engelska <span class="text-luxury-gold">(Flytande)</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Philosophy Section -->
+                <div class="py-24 bg-luxury-obsidian">
+                    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                        <div class="text-center mb-16">
+                            <h2 class="font-serif text-4xl text-luxury-cream mb-4">Vår filosofi</h2>
+                            <p class="text-luxury-silver max-w-2xl mx-auto">Det som driver oss varje dag</p>
+                        </div>
+                        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+                            <div class="text-center">
+                                <div class="w-16 h-16 mx-auto mb-6 border border-luxury-gold/30 flex items-center justify-center">
+                                    <i data-lucide="heart" class="w-8 h-8 text-luxury-gold"></i>
+                                </div>
+                                <h4 class="font-serif text-xl text-luxury-cream mb-3">Långsiktiga relationer</h4>
+                                <p class="text-luxury-silver leading-relaxed text-sm">
+                                    Vi ser varje klient som en potentiell livslång relation. Din framgång är vår framgång, och vi investerar i att förstå dina unika behov och mål.
+                                </p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 mx-auto mb-6 border border-luxury-gold/30 flex items-center justify-center">
+                                    <i data-lucide="scale" class="w-8 h-8 text-luxury-gold"></i>
+                                </div>
+                                <h4 class="font-serif text-xl text-luxury-cream mb-3">Personligt engagemang</h4>
+                                <p class="text-luxury-silver leading-relaxed text-sm">
+                                    Varje ärende hanteras personligen av mig. Du får aldrig överlämnas till en junior medarbetare utan erfarenhet.
+                                </p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 mx-auto mb-6 border border-luxury-gold/30 flex items-center justify-center">
+                                    <i data-lucide="book-open" class="w-8 h-8 text-luxury-gold"></i>
+                                </div>
+                                <h4 class="font-serif text-xl text-luxury-cream mb-3">Djup kunskap</h4>
+                                <p class="text-luxury-silver leading-relaxed text-sm">
+                                    Med över 25 års erfarenhet och kunskap om flera rättssystem kan vi erbjuda perspektiv som få andra kan matcha.
+                                </p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 mx-auto mb-6 border border-luxury-gold/30 flex items-center justify-center">
+                                    <i data-lucide="shield" class="w-8 h-8 text-luxury-gold"></i>
+                                </div>
+                                <h4 class="font-serif text-xl text-luxury-cream mb-3">Integritet</h4>
+                                <p class="text-luxury-silver leading-relaxed text-sm">
+                                    Vi håller vad vi lovar och arbetar alltid i klientens bästa intresse. Din tillit är vår mest värdefulla tillgång.
+                                </p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 mx-auto mb-6 border border-luxury-gold/30 flex items-center justify-center">
+                                    <i data-lucide="gem" class="w-8 h-8 text-luxury-gold"></i>
+                                </div>
+                                <h4 class="font-serif text-xl text-luxury-cream mb-3">Kvalitet</h4>
+                                <p class="text-luxury-silver leading-relaxed text-sm">
+                                    Noggrannhet i varje detalj och en strävan efter excellens i allt vi gör. Inget ärende är för litet för vår fulla uppmärksamhet.
+                                </p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 mx-auto mb-6 border border-luxury-gold/30 flex items-center justify-center">
+                                    <i data-lucide="users" class="w-8 h-8 text-luxury-gold"></i>
+                                </div>
+                                <h4 class="font-serif text-xl text-luxury-cream mb-3">Tillgänglighet</h4>
+                                <p class="text-luxury-silver leading-relaxed text-sm">
+                                    Vi finns här när du behöver oss, med tydlig kommunikation och snabba svar. Dina frågor förtjänar alltid ett svar.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Section -->
+                <div class="py-24">
+                    <div class="max-w-4xl mx-auto px-6 lg:px-12 text-center">
+                        <h2 class="font-serif text-4xl text-luxury-cream mb-6">Låt oss hjälpa dig</h2>
+                        <p class="text-luxury-silver max-w-xl mx-auto mb-8">Oavsett vilken juridisk utmaning du står inför, finns vi här för att vägleda dig genom processen med professionalism och omsorg.</p>
+                        <div class="flex items-center justify-center gap-8">
+                            <button onclick="navigate('booking')" class="text-luxury-cream hover:text-luxury-gold transition-colors font-semibold uppercase tracking-wider">
+                                Boka rådgivning
+                            </button>
+                            <button onclick="navigate('contact')" class="text-luxury-cream hover:text-luxury-gold transition-colors font-semibold uppercase tracking-wider">
+                                Kontakta oss
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            `;
+        }
+        
+        function renderServices() {
+            return `
+            <section class="py-24 bg-luxury-charcoal">
+                <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                    <div class="text-center mb-16">
+                        <span class="text-luxury-gold text-sm uppercase tracking-[0.3em] mb-4 block">Våra Tjänster</span>
+                        <h1 class="font-serif text-5xl text-luxury-cream mb-4">Juridisk Expertis inom <span class="text-luxury-gold">20 Områden</span></h1>
+                        <p class="text-luxury-silver max-w-2xl mx-auto">Klicka på en tjänst för att läsa mer och se hur vi kan hjälpa dig.</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                        ${services.map(s => `
+                            <div class="bg-luxury-obsidian border border-white/5 p-6 hover:border-luxury-gold/30 transition-all group cursor-pointer" onclick="navigate('services/${s.key}')">
+                                <div class="w-12 h-12 border border-luxury-gold/30 flex items-center justify-center mb-4 group-hover:bg-luxury-gold/10 transition-colors">
+                                    <i data-lucide="${s.icon}" class="w-5 h-5 text-luxury-gold"></i>
+                                </div>
+                                <h3 class="font-serif text-xl text-luxury-cream mb-2 group-hover:text-luxury-gold transition-colors">${s.title}</h3>
+                                <p class="text-luxury-silver text-sm mb-4">${s.desc}</p>
+                                <span class="text-luxury-gold text-sm flex items-center gap-2 group-hover:gap-3 transition-all">
+                                    Läs mer <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </section>
+            `;
+        }
+        
+        function renderServiceDetail(serviceKey) {
+            const service = services.find(s => s.key === serviceKey);
+            if (!service) return '<div class="py-24 text-center"><h1 class="text-2xl text-luxury-cream">Tjänst hittades inte</h1></div>';
+            
+            const detail = serviceDetails[serviceKey];
+            
+            return `
+            <section class="py-24 bg-luxury-charcoal">
+                <div class="max-w-4xl mx-auto px-6 lg:px-12">
+                    <!-- Breadcrumb -->
+                    <div class="flex items-center gap-2 text-luxury-silver text-sm mb-8">
+                        <button onclick="navigate('services')" class="hover:text-luxury-gold transition-colors">Tjänster</button>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        <span class="text-luxury-cream">${service.title}</span>
+                    </div>
+                    
+                    <!-- Header -->
+                    <div class="flex items-center gap-4 mb-8">
+                        <div class="w-16 h-16 border border-luxury-gold/30 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="${service.icon}" class="w-8 h-8 text-luxury-gold"></i>
+                        </div>
+                        <div>
+                            <h1 class="font-serif text-4xl text-luxury-cream">${detail.title}</h1>
+                        </div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="prose prose-invert max-w-none mb-16 text-luxury-silver leading-relaxed">
+                        ${detail.fullDesc}
+                    </div>
+                    
+                    <!-- CTA Fork -->
+                    <div class="bg-luxury-obsidian border border-luxury-gold/20 p-8">
+                        <h3 class="font-serif text-2xl text-luxury-cream text-center mb-8">Hur vill du gå vidare?</h3>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <button onclick="navigate('ask')" class="border border-luxury-gold/50 text-luxury-gold p-6 text-center hover:bg-luxury-gold/10 transition-colors group">
+                                <i data-lucide="message-circle" class="w-8 h-8 mx-auto mb-4"></i>
+                                <h4 class="font-serif text-xl mb-2">Ställ en Fråga</h4>
+                                <p class="text-luxury-silver text-sm">Få svar inom 24 timmar från 490 kr</p>
+                            </button>
+                            <button onclick="navigate('booking')" class="btn-gold text-luxury-black p-6 text-center group">
+                                <i data-lucide="calendar" class="w-8 h-8 mx-auto mb-4"></i>
+                                <h4 class="font-serif text-xl mb-2">Boka Rådgivning</h4>
+                                <p class="text-luxury-black/70 text-sm">Personlig konsultation från 690 kr</p>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            `;
+        }
+        
+        function renderBooking() {
+            const timeSlots = ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '13:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30'];
+            const prices = { '15': '690 kr', '30': '1 090 kr', '60': '1 749 kr' };
+            
+            const days = [];
+            const today = new Date();
+            for (let i = 0; i < 28; i++) {
+                const d = new Date(today);
+                d.setDate(today.getDate() + i);
+                days.push(d);
+            }
+            
+            const renderStep = () => {
+                switch(bookingState.step) {
+                    case 1:
+                        return `
+                        <div class="space-y-8">
+                            <div class="text-center">
+                                <h3 class="font-serif text-2xl text-luxury-cream mb-2">Välj Tjänst</h3>
+                                <p class="text-luxury-silver">Välj den konsultationstid som passar dina behov</p>
+                            </div>
+                            <div class="grid md:grid-cols-3 gap-4">
+                                ${['15', '30', '60'].map((dur, i) => `
+                                    <div onclick="updateBookingStep(2, 'duration', '${dur}')" class="cursor-pointer border ${bookingState.duration === dur ? 'border-luxury-gold bg-luxury-gold/10' : 'border-white/10 hover:border-luxury-gold/30'} p-6 transition-all relative">
+                                        ${dur === '30' ? '<span class="absolute -top-2 left-1/2 -translate-x-1/2 bg-luxury-gold text-luxury-black text-xs px-2 py-0.5 uppercase">Rekommenderad</span>' : ''}
+                                        <p class="font-serif text-xl text-luxury-cream mb-1">${dur} minuter</p>
+                                        <p class="text-luxury-silver text-sm mb-3">${dur === '60' ? 'Full konsultation' : 'Konsultation (Online)'}</p>
+                                        <p class="font-serif text-2xl ${bookingState.duration === dur ? 'text-luxury-gold' : 'text-luxury-silver'}">${prices[dur]}</p>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="p-4 bg-luxury-gold/5 border border-luxury-gold/20 text-center">
+                                <p class="text-luxury-silver text-sm" id="consultation-desc">
+                                    ${bookingState.duration === '15' ? 'Perfekt för snabba frågor och initial bedömning.' : 
+                                      bookingState.duration === '30' ? 'Vår mest populära konsultation. Tid för att diskutera ditt ärende i detalj.' : 
+                                      'Omfattande konsultation för komplexa ärenden med djupgående analys.'}
+                                </p>
+                            </div>
+                        </div>`;
+                        
+                    case 2:
+                        return `
+                        <div class="space-y-8">
+                            <div class="text-center">
+                                <h3 class="font-serif text-2xl text-luxury-cream mb-2">Välj Plats</h3>
+                                <p class="text-luxury-silver">${bookingState.duration === '60' ? 'Välj om du vill träffas online eller på kontoret' : 'Denna tjänst erbjuds endast online'}</p>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="border ${bookingState.location === 'online' ? 'border-luxury-gold bg-luxury-gold/10' : 'border-white/10'} p-5 cursor-pointer" onclick="updateBookingState('location', 'online')">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 border ${bookingState.location === 'online' ? 'border-luxury-gold text-luxury-gold' : 'border-luxury-silver text-luxury-silver'} flex items-center justify-center">
+                                            <i data-lucide="phone" class="w-5 h-5"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <p class="text-luxury-cream font-serif text-lg">Online</p>
+                                            <p class="text-luxury-silver text-sm">Telefon, WhatsApp eller Messenger</p>
+                                        </div>
+                                        <div class="w-5 h-5 rounded-full border-2 ${bookingState.location === 'online' ? 'border-luxury-gold' : 'border-luxury-silver'} flex items-center justify-center">
+                                            ${bookingState.location === 'online' ? '<div class="w-2.5 h-2.5 rounded-full bg-luxury-gold"></div>' : ''}
+                                        </div>
+                                    </div>
+                                    ${bookingState.location === 'online' ? `
+                                    <div class="mt-4 pt-4 border-t border-white/10">
+                                        <p class="text-xs text-luxury-silver uppercase tracking-wider mb-3">Välj kommunikationsmetod:</p>
+                                        <div class="grid grid-cols-3 gap-3">
+                                            ${['telefon', 'whatsapp', 'messenger'].map(m => `
+                                                <button onclick="event.stopPropagation(); updateBookingState('communicationMethod', '${m}')" class="p-3 border ${bookingState.communicationMethod === m ? 'border-luxury-gold bg-luxury-gold/20' : 'border-white/10'} text-center">
+                                                    <i data-lucide="${m === 'telefon' ? 'phone' : 'message-circle'}" class="w-5 h-5 mx-auto mb-1 ${bookingState.communicationMethod === m ? 'text-luxury-gold' : 'text-luxury-silver'}"></i>
+                                                    <span class="text-xs ${bookingState.communicationMethod === m ? 'text-luxury-cream' : 'text-luxury-silver'}">${m.charAt(0).toUpperCase() + m.slice(1)}</span>
+                                                </button>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+                                    ` : ''}
+                                </div>
+                                ${bookingState.duration === '60' ? `
+                                <div class="border ${bookingState.location === 'office' ? 'border-luxury-gold bg-luxury-gold/10' : 'border-white/10 hover:border-luxury-gold/30'} p-5 cursor-pointer transition-all" onclick="updateBookingState('location', 'office')">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 border ${bookingState.location === 'office' ? 'border-luxury-gold text-luxury-gold' : 'border-luxury-silver text-luxury-silver'} flex items-center justify-center">
+                                            <i data-lucide="building" class="w-5 h-5"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <p class="text-luxury-cream font-serif text-lg">På Kontoret</p>
+                                            <p class="text-luxury-silver text-sm">Östanvindsvägen 4, 451 61 Uddevalla</p>
+                                        </div>
+                                        <div class="w-5 h-5 rounded-full border-2 ${bookingState.location === 'office' ? 'border-luxury-gold' : 'border-luxury-silver'} flex items-center justify-center">
+                                            ${bookingState.location === 'office' ? '<div class="w-2.5 h-2.5 rounded-full bg-luxury-gold"></div>' : ''}
+                                        </div>
+                                    </div>
+                                </div>
+                                ` : ''}
+                            </div>
+                            ${bookingState.duration !== '60' ? `
+                            <div class="p-4 bg-luxury-gold/5 border border-luxury-gold/20 text-center">
+                                <p class="text-luxury-silver text-sm">För 15 och 30 minuters konsultationer erbjuder vi endast onlinemöten för att kunna hålla ett konkurrenskraftigt pris.</p>
+                            </div>
+                            ` : ''}
+                        </div>`;
+                        
+                    case 3:
+                        return `
+                        <div class="space-y-8">
+                            <div class="text-center">
+                                <h3 class="font-serif text-2xl text-luxury-cream mb-2">Välj Datum & Tid</h3>
+                                <p class="text-luxury-silver">Välj när du vill ha din konsultation</p>
+                            </div>
+                            <div class="bg-luxury-obsidian border border-white/10 p-4">
+                                <div class="grid grid-cols-7 gap-1 mb-3">
+                                    ${['Mån', 'Tis', 'Ons', 'Tor', 'Fre', 'Lör', 'Sön'].map(d => `
+                                        <div class="text-center text-luxury-silver text-xs py-2 uppercase">${d}</div>
+                                    `).join('')}
+                                </div>
+                                <div class="grid grid-cols-7 gap-1">
+                                    ${days.map((date, i) => {
+                                        const isWeekend = date.getDay() === 0 || date.getDay() === 6;
+                                        const isSelected = bookingState.date === date.toISOString().split('T')[0];
+                                        const isToday = date.toDateString() === new Date().toDateString();
+                                        return `
+                                            <button onclick="${isWeekend ? '' : `selectDate('${date.toISOString().split('T')[0]}')`}" 
+                                                class="aspect-square flex items-center justify-center text-sm transition-all
+                                                ${isSelected ? 'bg-luxury-gold text-luxury-black' : ''}
+                                                ${isWeekend ? 'text-neutral-600 cursor-not-allowed' : isToday ? 'text-luxury-gold border border-luxury-gold/30' : 'text-luxury-silver hover:bg-luxury-obsidian hover:text-luxury-cream'}
+                                                ${!isSelected && !isWeekend ? 'hover:bg-white/5' : ''}
+                                            ">
+                                                ${date.getDate()}
+                                            </button>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
+                            ${bookingState.date ? `
+                            <div>
+                                <p class="text-xs text-luxury-silver uppercase tracking-wider mb-3">Välj tid:</p>
+                                <div class="grid grid-cols-4 md:grid-cols-7 gap-2">
+                                    ${timeSlots.map(time => `
+                                        <button onclick="selectTime('${time}')" class="py-2.5 text-sm font-mono transition-all ${bookingState.time === time ? 'bg-luxury-gold text-luxury-black' : 'bg-luxury-obsidian border border-white/10 text-luxury-silver hover:border-luxury-gold/30 hover:text-luxury-cream'}">
+                                            ${time}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            ` : ''}
+                        </div>`;
+                        
+                    case 4:
+                        return `
+                        <div class="space-y-8">
+                            <div class="text-center">
+                                <h3 class="font-serif text-2xl text-luxury-cream mb-2">Dina Uppgifter</h3>
+                                <p class="text-luxury-silver">Fyll i dina kontaktuppgifter</p>
+                            </div>
+                            <div class="space-y-5">
+                                <div class="grid md:grid-cols-2 gap-5">
+                                    <div>
+                                        <label class="text-xs text-luxury-silver uppercase tracking-wider mb-2 block">Namn *</label>
+                                        <input type="text" name="name" required class="w-full bg-luxury-charcoal border border-white/10 text-luxury-cream px-4 py-3 focus:border-luxury-gold/50 focus:outline-none transition-colors" placeholder="Ditt fullständiga namn" value="${bookingState.name || ''}" oninput="handleBookingFormInput('name', this.value)">
+                                    </div>
+                                    <div>
+                                        <label class="text-xs text-luxury-silver uppercase tracking-wider mb-2 block">E-post *</label>
+                                        <input type="email" name="email" required class="w-full bg-luxury-charcoal border border-white/10 text-luxury-cream px-4 py-3 focus:border-luxury-gold/50 focus:outline-none transition-colors" placeholder="din@email.se" value="${bookingState.email || ''}" oninput="handleBookingFormInput('email', this.value)">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="text-xs text-luxury-silver uppercase tracking-wider mb-2 block">Telefon *</label>
+                                    <input type="tel" name="phone" required class="w-full bg-luxury-charcoal border border-white/10 text-luxury-cream px-4 py-3 focus:border-luxury-gold/50 focus:outline-none transition-colors" placeholder="+46 70 123 45 67" value="${bookingState.phone || ''}" oninput="handleBookingFormInput('phone', this.value)">
+                                </div>
+                                <div>
+                                    <label class="text-xs text-luxury-silver uppercase tracking-wider mb-2 block">Beskriv ditt ärende</label>
+                                    <textarea name="case_description" rows="3" class="w-full bg-luxury-charcoal border border-white/10 text-luxury-cream px-4 py-3 focus:border-luxury-gold/50 focus:outline-none transition-colors resize-none" placeholder="Beskriv kortfattat vad du behöver hjälp med..." oninput="handleBookingFormInput('case_description', this.value)">${bookingState.case_description || ''}</textarea>
+                                </div>
+                            </div>
+                        </div>`;
+                    
+                    case 5:
+                        return `
+                        <div class="space-y-8">
+                            <div class="text-center">
+                                <h3 class="font-serif text-2xl text-luxury-cream mb-2">Betalning</h3>
+                                <p class="text-luxury-silver">Välj betalningsmetod för att slutföra din bokning</p>
+                            </div>
+                            <form id="booking-form" onsubmit="submitBooking(event)" class="space-y-5">
+                                <div>
+                                    <label class="text-xs text-luxury-silver uppercase tracking-wider mb-3 block">Betalningsmetod</label>
+                                    <div class="space-y-2">
+                                        ${['swish', 'card', 'invoice'].map(m => `
+                                            <label class="flex items-center gap-3 p-3 border border-white/10 cursor-pointer hover:border-luxury-gold/30 transition-colors">
+                                                <input type="radio" name="payment_method" value="${m}" ${m === 'swish' ? 'checked' : ''} class="accent-luxury-gold">
+                                                <span class="text-luxury-cream text-sm">${m === 'swish' ? 'Swish' : m === 'card' ? 'Kortbetalning' : 'Faktura'}</span>
+                                            </label>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                                <div class="pt-2">
+                                    <label class="flex items-center gap-3 cursor-pointer">
+                                        <input type="checkbox" name="terms" required class="accent-luxury-gold w-4 h-4 bg-luxury-charcoal border-white/20 focus:ring-luxury-gold/50 focus:ring-offset-luxury-obsidian">
+                                        <span class="text-sm text-luxury-silver">Jag accepterar <a href="#" onclick="navigate('terms'); return false;" class="text-luxury-gold hover:underline">allmänna- och uppdragsvillkor</a></span>
+                                    </label>
+                                </div>
+                                
+                                <button type="submit" id="booking-submit-btn" class="w-full btn-gold text-luxury-black py-4 font-semibold uppercase tracking-wider">
+                                    Bekräfta Bokning
+                                </button>
+                            </form>
+                        </div>`;
+
+                    default:
+                        return '';
+                }
+            };
+            
+            return `
+            <section class="py-24 bg-luxury-charcoal min-h-screen">
+                <div class="max-w-xl mx-auto px-6 lg:px-12">
+                    <div class="text-center mb-12">
+                        <span class="text-luxury-gold text-sm uppercase tracking-[0.3em] mb-4 block">Boka Rådgivning</span>
+                        <h1 class="font-serif text-4xl text-luxury-cream mb-4">Boka en Konsultation</h1>
+                    </div>
+                    
+                    <div class="flex items-center justify-center gap-2 mb-8">
+                        ${[1, 2, 3, 4, 5].map(s => `
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs ${s < bookingState.step ? 'bg-luxury-gold text-luxury-black' : s === bookingState.step ? 'bg-luxury-gold/20 text-luxury-gold border border-luxury-gold/50' : 'bg-luxury-obsidian text-luxury-silver border border-white/10'}">
+                                    ${s < bookingState.step ? '<i data-lucide="check" class="w-4 h-4"></i>' : s}
+                                </div>
+                                ${s < 5 ? `<div class="w-6 h-px ${s < bookingState.step ? 'bg-luxury-gold' : 'bg-white/10'} mx-1"></div>` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="bg-luxury-obsidian border border-white/10 p-6 md:p-8">
+                        ${renderStep()}
+                    </div>
+                    
+                    <div class="flex justify-between mt-8">
+                        <button onclick="${bookingState.step > 1 ? 'prevBookingStep()' : 'navigate(\'home\')'}" class="flex items-center gap-2 text-luxury-silver hover:text-luxury-cream transition-colors text-sm uppercase tracking-wider">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                            ${bookingState.step > 1 ? 'Tillbaka' : 'Avbryt'}
+                        </button>
+                        ${bookingState.step < 5 ? `
+                        <button onclick="nextBookingStep()" id="booking-next-btn" class="flex items-center gap-2 text-luxury-gold hover:text-luxury-gold-light transition-colors text-sm uppercase tracking-wider disabled:opacity-50" ${
+                            (bookingState.step === 3 && (!bookingState.date || !bookingState.time)) || 
+                            (bookingState.step === 4 && (!bookingState.name || !bookingState.email || !bookingState.phone)) 
+                            ? 'disabled' : ''}>
+                            Nästa <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                        ` : ''}
+                    </div>
+                    
+                    <div class="mt-12 flex items-center gap-4 justify-center">
+                        <img src="https://picsum.photos/seed/booking1/200/200" alt="Yahya Ibrahim" class="w-16 h-16 rounded-full object-cover luxury-img">
+                        <div>
+                            <p class="text-luxury-cream font-medium">Yahya Ibrahim</p>
+                            <p class="text-luxury-gold text-sm">Jurist / Grundare</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            `;
+        }
+        
+        function renderBookingSuccess() {
+             return `
+                <section class="py-24 bg-luxury-charcoal min-h-screen flex items-center">
+                    <div class="max-w-xl mx-auto px-6 text-center">
+                        <div class="w-24 h-24 mx-auto mb-8 bg-luxury-gold rounded-full flex items-center justify-center">
+                            <i data-lucide="check" class="w-12 h-12 text-luxury-black"></i>
+                        </div>
+                        <h1 class="font-serif text-4xl text-luxury-cream mb-4">Tack för Din Bokning!</h1>
+                        <p class="text-luxury-silver mb-6">Din bokning och betalning är bekräftad. En bekräftelse har skickats till din e-post. Vi ses på din bokade tid!</p>
+                        <div class="bg-luxury-obsidian border border-luxury-gold/30 p-6 mb-8">
+                            <p class="text-xs text-luxury-silver uppercase tracking-wider mb-2">Ditt referensnummer</p>
+                            <p class="font-mono text-xl md:text-2xl text-luxury-gold break-all">${bookingState.bookingId || 'mock-booking-12345'}</p>
+                        </div>
+                        <button onclick="navigate('home')" class="btn-gold text-luxury-black px-10 py-4 uppercase tracking-wider">Tillbaka till Startsidan</button>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderAskQuestion() {
+            const renderStepContent = () => {
+                switch (askQuestionState.step) {
+                    case 1:
+                        return `
+                            <div class="grid md:grid-cols-3 gap-6">
+                                ${['basic', 'express', 'premium'].map(pkg => {
+                                    const details = {
+                                        basic: { name: 'Basic', price: '490 kr', points: ['Svar inom 3 dagar', 'Skriftligt svar via e-post', 'Grundlig juridisk analys']},
+                                        express: { name: 'Express', price: '890 kr', points: ['Svar inom 24 timmar', 'Prioriterad hantering', 'Djuplodande analys']},
+                                        premium: { name: 'Premium', price: '1 490 kr', points: ['Svar inom 24 timmar', '15 min telefonuppföljning', 'Obegränsade frågor i 7 dagar']}
+                                    };
+                                    const isPopular = pkg === 'express';
+                                    return `
+                                        <div class="bg-luxury-obsidian border ${isPopular ? 'border-luxury-gold/50' : 'border-white/10 hover:border-luxury-gold/30'} p-6 transition-all relative">
+                                            ${isPopular ? `<span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-luxury-gold text-luxury-black text-xs px-3 py-1 uppercase tracking-wider">Populärast</span>` : ''}
+                                            <h3 class="font-serif text-2xl text-luxury-cream mb-2">${details[pkg].name}</h3>
+                                            <p class="text-luxury-gold text-3xl font-serif mb-4">${details[pkg].price}</p>
+                                            <ul class="space-y-3 mb-6 text-luxury-silver text-sm">${details[pkg].points.map(p => `<li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-luxury-gold"></i> ${p}</li>`).join('')}</ul>
+                                            <button onclick="selectAskPackage('${pkg}')" class="w-full ${isPopular ? 'btn-gold text-luxury-black' : 'border border-luxury-gold text-luxury-gold hover:bg-luxury-gold hover:text-luxury-black'} py-3 uppercase tracking-wider transition-all">Välj ${details[pkg].name}</button>
+                                        </div>`;
+                                }).join('')}
+                            </div>
+                        `;
+                    case 2:
+                        return `
+                            <div class="bg-luxury-obsidian border border-white/10 p-8">
+                                <h3 class="font-serif text-2xl text-luxury-cream mb-2">Dina Uppgifter & Fråga</h3>
+                                <p class="text-luxury-silver mb-6">Du har valt <span class="text-luxury-gold">${askQuestionState.package.charAt(0).toUpperCase() + askQuestionState.package.slice(1)}</span></p>
+                                <div class="space-y-5">
+                                    <div class="grid md:grid-cols-2 gap-5">
+                                        <div>
+                                            <label class="text-xs text-luxury-silver uppercase tracking-wider mb-2 block">Namn *</label>
+                                            <input type="text" name="name" required class="w-full bg-luxury-charcoal border border-white/10 text-luxury-cream px-4 py-3 focus:border-luxury-gold/50 focus:outline-none" placeholder="Ditt namn" value="${askQuestionState.name}" oninput="updateAskState('name', this.value)">
+                                        </div>
+                                        <div>
+                                            <label class="text-xs text-luxury-silver uppercase tracking-wider mb-2 block">E-post *</label>
+                                            <input type="email" name="email" required class="w-full bg-luxury-charcoal border border-white/10 text-luxury-cream px-4 py-3 focus:border-luxury-gold/50 focus:outline-none" placeholder="din@email.se" value="${askQuestionState.email}" oninput="updateAskState('email', this.value)">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="text-xs text-luxury-silver uppercase tracking-wider mb-2 block">Kategori</label>
+                                        <select name="category" class="w-full bg-luxury-charcoal border border-white/10 text-luxury-cream px-4 py-3 focus:border-luxury-gold/50 focus:outline-none" onchange="updateAskState('category', this.value)">
+                                            ${['Familjerätt', 'Arvsrätt', 'Fastighetsrätt', 'Arbetsrätt', 'Migrationsrätt', 'Avtalsrätt', 'Annat'].map(cat => `<option ${askQuestionState.category === cat ? 'selected' : ''}>${cat}</option>`).join('')}
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="text-xs text-luxury-silver uppercase tracking-wider mb-2 block">Din Fråga *</label>
+                                        <textarea name="message" required rows="5" class="w-full bg-luxury-charcoal border border-white/10 text-luxury-cream px-4 py-3 focus:border-luxury-gold/50 focus:outline-none resize-none" placeholder="Beskriv din fråga så detaljerat som möjligt..." oninput="updateAskState('message', this.value)">${askQuestionState.message}</textarea>
+                                    </div>
+                                    <div>
+                                        <label class="text-xs text-luxury-silver uppercase tracking-wider mb-2 block">Bifoga filer</label>
+                                        <div class="bg-luxury-charcoal border-2 border-dashed border-white/10 p-6 text-center cursor-pointer hover:border-luxury-gold/30" onclick="document.getElementById('file-upload').click();">
+                                            <i data-lucide="upload-cloud" class="w-8 h-8 mx-auto text-luxury-silver mb-2"></i>
+                                            <p class="text-sm text-luxury-silver">Klicka för att ladda upp eller dra och släpp filer här</p>
+                                            <input type="file" id="file-upload" name="files[]" multiple class="hidden" onchange="handleFileUpload(this.files)">
+                                        </div>
+                                        <div id="file-list" class="mt-2"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    case 3:
+                        return `
+                            <div class="bg-luxury-obsidian border border-white/10 p-8">
+                                <h3 class="font-serif text-2xl text-luxury-cream mb-2">Betalning</h3>
+                                <p class="text-luxury-silver mb-6">Välj betalningsmetod för att slutföra din fråga.</p>
+                                <form id="ask-form" onsubmit="submitAskQuestion(event)" class="space-y-5">
+                                    <div>
+                                        <label class="text-xs text-luxury-silver uppercase tracking-wider mb-3 block">Betalningsmetod</label>
+                                        <div class="space-y-2">
+                                            ${['swish', 'card', 'invoice'].map(m => `
+                                                <label class="flex items-center gap-3 p-3 border border-white/10 cursor-pointer hover:border-luxury-gold/30 transition-colors">
+                                                    <input type="radio" name="payment_method" value="${m}" ${askQuestionState.payment_method === m ? 'checked' : ''} onchange="updateAskState('payment_method', this.value)" class="accent-luxury-gold">
+                                                    <span class="text-luxury-cream text-sm">${m === 'swish' ? 'Swish' : m === 'card' ? 'Kortbetalning' : 'Faktura'}</span>
+                                                </label>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+                                    <div class="pt-2">
+                                        <label class="flex items-center gap-3 cursor-pointer">
+                                            <input type="checkbox" name="terms" required class="accent-luxury-gold w-4 h-4 bg-luxury-charcoal border-white/20 focus:ring-luxury-gold/50 focus:ring-offset-luxury-obsidian" onchange="updateAskState('terms', this.checked)">
+                                            <span class="text-sm text-luxury-silver">Jag accepterar <a href="#" onclick="navigate('terms'); return false;" class="text-luxury-gold hover:underline">allmänna- och uppdragsvillkor</a></span>
+                                        </label>
+                                    </div>
+                                    <button type="submit" id="ask-submit-btn" class="w-full btn-gold text-luxury-black py-4 font-semibold uppercase tracking-wider">
+                                        Skicka Fråga
+                                    </button>
+                                </form>
+                            </div>
+                        `;
+                    default: return '';
+                }
+            };
+
+            if (askQuestionState.step === 'success') {
+                return `
+                <section class="py-24 bg-luxury-charcoal min-h-screen flex items-center">
+                    <div class="max-w-xl mx-auto px-6">
+                        <div id="ask-success" class="bg-luxury-obsidian border border-luxury-gold/30 p-8 text-center">
+                            <div class="w-20 h-20 mx-auto mb-6 bg-luxury-gold rounded-full flex items-center justify-center">
+                                <i data-lucide="check" class="w-10 h-10 text-luxury-black"></i>
+                            </div>
+                            <h3 class="font-serif text-3xl text-luxury-cream mb-4">Tack för Din Fråga!</h3>
+                            <p class="text-luxury-silver mb-6">Vi har mottagit din fråga och återkommer med svar inom den valda tidsramen.</p>
+                            <button onclick="navigate('home')" class="btn-gold text-luxury-black px-8 py-3 uppercase tracking-wider">Tillbaka till Startsidan</button>
+                        </div>
+                    </div>
+                </section>
+                `;
+            }
+
+            return `
+                <section class="py-24 bg-luxury-charcoal min-h-screen">
+                    <div class="max-w-4xl mx-auto px-6 lg:px-12">
+                        <div class="text-center mb-12">
+                            <span class="text-luxury-gold text-sm uppercase tracking-[0.3em] mb-4 block">Ställ en Fråga</span>
+                            <h1 class="font-serif text-4xl text-luxury-cream mb-4">Juridisk Rådgivning på Dina Villkor</h1>
+                            ${askQuestionState.step === 1 ? `<p class="text-luxury-silver max-w-2xl mx-auto">Få svar från en erfaren jurist utan att boka en full konsultation. Välj det paket som passar dina behov.</p>` : ''}
+                        </div>
+
+                        ${askQuestionState.step > 1 ? `
+                            <div class="flex items-center justify-center gap-2 mb-8">
+                                ${[1, 2, 3].map(s => `
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs ${s < askQuestionState.step ? 'bg-luxury-gold text-luxury-black' : s === askQuestionState.step ? 'bg-luxury-gold/20 text-luxury-gold border border-luxury-gold/50' : 'bg-luxury-obsidian text-luxury-silver border border-white/10'}">
+                                            ${s < askQuestionState.step ? '<i data-lucide="check" class="w-4 h-4"></i>' : s}
+                                        </div>
+                                        ${s < 3 ? `<div class="w-6 h-px ${s < askQuestionState.step ? 'bg-luxury-gold' : 'bg-white/10'} mx-1"></div>` : ''}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : ''}
+
+                        <div id="ask-question-content-wrapper">
+                            ${renderStepContent()}
+                        </div>
+
+                        ${askQuestionState.step > 1 ? `
+                            <div class="flex justify-between mt-8">
+                                <button onclick="prevAskStep()" class="flex items-center gap-2 text-luxury-silver hover:text-luxury-cream transition-colors text-sm uppercase tracking-wider">
+                                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                    Tillbaka
+                                </button>
+                                ${askQuestionState.step < 3 ? `
+                                <button onclick="nextAskStep()" id="ask-next-btn" class="flex items-center gap-2 text-luxury-gold hover:text-luxury-gold-light transition-colors text-sm uppercase tracking-wider disabled:opacity-50" ${
+                                    (askQuestionState.step === 2 && (!askQuestionState.name || !askQuestionState.email || !askQuestionState.message))
+                                    ? 'disabled' : ''}>
+                                    Nästa <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                </button>
+                                ` : ''}
+                            </div>
+                        ` : ''}
+                    </div>
+                </section>
+            `;
+        }
+        
+        function renderNews() {
+            return `
+            <section class="py-24 bg-luxury-charcoal">
+                <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                    <div class="text-center mb-16">
+                        <span class="text-luxury-gold text-sm uppercase tracking-[0.3em] mb-4 block">Nyheter</span>
+                        <h1 class="font-serif text-5xl text-luxury-cream mb-4">Juridiska <span class="text-luxury-gold">Uppdateringar</span></h1>
+                        <p class="text-luxury-silver max-w-2xl mx-auto">Håll dig uppdaterad om de senaste förändringarna inom juridiken.</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        ${newsArticles.map(article => `
+                            <article class="bg-luxury-obsidian border border-white/10 hover:border-luxury-gold/30 transition-all cursor-pointer group" onclick="navigate('news/${article.slug}')">
+                                <div class="p-6">
+                                    <div class="flex items-center gap-4 mb-4">
+                                        <span class="text-xs bg-luxury-gold/10 text-luxury-gold px-2 py-1 uppercase tracking-wider">${article.category}</span>
+                                        <span class="text-luxury-silver text-xs flex items-center gap-1">
+                                            <i data-lucide="calendar" class="w-3 h-3"></i> ${article.date}
+                                        </span>
+                                    </div>
+                                    <h3 class="font-serif text-xl text-luxury-cream mb-3 group-hover:text-luxury-gold transition-colors">${article.title}</h3>
+                                    <p class="text-luxury-silver text-sm mb-4 line-clamp-2">${article.excerpt}</p>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-luxury-silver text-xs">${article.readTime} läsning</span>
+                                        <span class="text-luxury-gold text-sm flex items-center gap-1 group-hover:gap-2 transition-all">
+                                            Läs mer <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="h-1 bg-gradient-to-r from-transparent via-luxury-gold/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            </article>
+                        `).join('')}
+                    </div>
+                </div>
+            </section>
+            `;
+        }
+        
+        function renderNewsArticle(slug) {
+            const article = newsArticles.find(a => a.slug === slug);
+            if (!article) return '<div class="py-24 text-center"><h1 class="text-2xl text-luxury-cream">Artikel hittades inte</h1></div>';
+            
+            return `
+            <section class="py-24 bg-luxury-charcoal">
+                <div class="max-w-3xl mx-auto px-6 lg:px-12">
+                    <div class="flex items-center gap-2 text-luxury-silver text-sm mb-8">
+                        <button onclick="navigate('news')" class="hover:text-luxury-gold transition-colors">Nyheter</button>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        <span class="text-luxury-cream">${article.title}</span>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="text-xs bg-luxury-gold/10 text-luxury-gold px-2 py-1 uppercase tracking-wider">${article.category}</span>
+                            <span class="text-luxury-silver text-xs flex items-center gap-1">
+                                <i data-lucide="calendar" class="w-3 h-3"></i> ${article.date}
+                            </span>
+                            <span class="text-luxury-silver text-xs flex items-center gap-1">
+                                <i data-lucide="clock" class="w-3 h-3"></i> ${article.readTime}
+                            </span>
+                        </div>
+                        <h1 class="font-serif text-4xl text-luxury-cream mb-6">${article.title}</h1>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <i data-lucide="user" class="w-5 h-5 text-luxury-gold"></i>
+                            </div>
+                            <div>
+                                <p class="text-luxury-cream text-sm">Yahya Ibrahim</p>
+                                <p class="text-luxury-gold text-xs">Jurist / Grundare</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="prose prose-invert max-w-none mb-12 text-luxury-silver leading-relaxed">
+                        <p>${article.excerpt}</p>
+                        <p class="mt-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                        <p class="mt-4">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                    </div>
+                    
+                    <div class="bg-luxury-obsidian border border-white/10 p-8 text-center">
+                        <h3 class="font-serif text-2xl text-luxury-cream mb-4">Behöver du juridisk rådgivning?</h3>
+                        <p class="text-luxury-silver mb-6">Kontakta oss för en konsultation inom ${article.category.toLowerCase()}.</p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                            <button onclick="navigate('booking')" class="btn-gold text-luxury-black px-8 py-3 uppercase tracking-wider">Boka Rådgivning</button>
+                            <button onclick="navigate('contact')" class="border border-luxury-gold text-luxury-gold px-8 py-3 uppercase tracking-wider hover:bg-luxury-gold/10 transition-colors">Kontakta Oss</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            `;
+        }
+        
+        function renderContact() {
+            return `
+            <section class="py-24 bg-luxury-charcoal">
+                <div class="max-w-4xl mx-auto px-6 lg:px-12">
+                    <div class="text-center mb-12">
+                        <span class="text-luxury-gold text-sm uppercase tracking-[0.3em] mb-4 block">Kontakt</span>
+                        <h1 class="font-serif text-5xl text-luxury-cream mb-4">Vi Finns Här för Dig</h1>
+                        <p class="text-luxury-silver">Har du frågor eller vill boka en konsultation? Kontakta oss idag.</p>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 border border-luxury-gold/30 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="map-pin" class="w-5 h-5 text-luxury-gold"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-luxury-silver uppercase tracking-wider mb-1">Besöksadress</p>
+                                    <p class="text-luxury-cream">Östanvindsvägen 4<br>451 61 Uddevalla</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 border border-luxury-gold/30 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="phone" class="w-5 h-5 text-luxury-gold"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-luxury-silver uppercase tracking-wider mb-1">Telefon</p>
+                                    <p class="text-luxury-cream">0522-26 91 42</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 border border-luxury-gold/30 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="mail" class="w-5 h-5 text-luxury-gold"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-luxury-silver uppercase tracking-wider mb-1">E-post</p>
+                                    <p class="text-luxury-cream">info@sokratesjuristbyra.se</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 border border-luxury-gold/30 flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="clock" class="w-5 h-5 text-luxury-gold"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-luxury-silver uppercase tracking-wider mb-1">Öppettider</p>
+                                    <p class="text-luxury-cream">Måndag–Fredag: 09:00–17:00</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-luxury-obsidian border border-white/10 p-6">
+                            <form id="contact-form" onsubmit="submitContact(event)" class="space-y-4">
+                                <div>
+                                    <label class="text-xs text-luxury-silver uppercase tracking-wider mb-2 block">Namn *</label>
+                                    <input type="text" name="name" required class="w-full bg-luxury-charcoal border border-white/10 text-luxury-cream px-4 py-3 focus:border-luxury-gold/50 focus:outline-none" placeholder="Ditt namn">
+                                </div>
+                                <div>
+                                    <label class="text-xs text-luxury-silver uppercase tracking-wider mb-2 block">E-post *</label>
+                                    <input type="email" name="email" required class="w-full bg-luxury-charcoal border border-white/10 text-luxury-cream px-4 py-3 focus:border-luxury-gold/50 focus:outline-none" placeholder="din@email.se">
+                                </div>
+                                <div>
+                                    <label class="text-xs text-luxury-silver uppercase tracking-wider mb-2 block">Ämne</label>
+                                    <select name="subject" class="w-full bg-luxury-charcoal border border-white/10 text-luxury-cream px-4 py-3 focus:border-luxury-gold/50 focus:outline-none">
+                                        <option>Bokning</option>
+                                        <option>Allmän fråga</option>
+                                        <option>Annat</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-xs text-luxury-silver uppercase tracking-wider mb-2 block">Meddelande *</label>
+                                    <textarea name="message" required rows="4" class="w-full bg-luxury-charcoal border border-white/10 text-luxury-cream px-4 py-3 focus:border-luxury-gold/50 focus:outline-none resize-none" placeholder="Ditt meddelande..."></textarea>
+                                </div>
+                                <div class="pt-2">
+                                     <label class="flex items-center gap-3 cursor-pointer">
+                                        <input type="checkbox" name="terms" required class="accent-luxury-gold w-4 h-4 bg-luxury-charcoal border-white/20 focus:ring-luxury-gold/50 focus:ring-offset-luxury-obsidian">
+                                        <span class="text-sm text-luxury-silver">Jag accepterar <a href="#" onclick="navigate('terms'); return false;" class="text-luxury-gold hover:underline">allmänna- och uppdragsvillkor</a></span>
+                                    </label>
+                                </div>
+                                <button type="submit" id="contact-submit-btn" class="w-full btn-gold text-luxury-black py-4 font-semibold uppercase tracking-wider">
+                                    Skicka Meddelande
+                                </button>
+                            </form>
+                            <div id="contact-message" class="hidden mt-4 p-4 text-center"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            `;
+        }
+        
+        function renderReviews() {
+            return `
+            <section class="py-24 bg-luxury-charcoal">
+                <div class="max-w-7xl mx-auto px-6 lg:px-12">
+                    <div class="text-center mb-16">
+                        <span class="text-luxury-gold text-sm uppercase tracking-[0.3em] mb-4 block">Omdömen</span>
+                        <h1 class="font-serif text-5xl text-luxury-cream mb-4">Vad Våra Klienter Säger</h1>
+                    </div>
+                    
+                    <div class="flex flex-wrap justify-center gap-12 lg:gap-20 mb-16 pb-16 border-b border-white/5">
+                        <div class="text-center">
+                            <p class="font-serif text-4xl text-luxury-gold mb-1">4.9</p>
+                            <p class="text-xs text-luxury-silver uppercase tracking-wider">Genomsnittligt Betyg</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="font-serif text-4xl text-luxury-gold mb-1">500+</p>
+                            <p class="text-xs text-luxury-silver uppercase tracking-wider">Nöjda Klienter</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="font-serif text-4xl text-luxury-gold mb-1">98%</p>
+                            <p class="text-xs text-luxury-silver uppercase tracking-wider">Skulle Rekommendera</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+                        ${reviews.map(r => `
+                            <div class="bg-luxury-obsidian border border-white/5 p-8 relative">
+                                <div class="absolute -top-4 left-8 w-8 h-8 bg-luxury-gold/20 border border-luxury-gold/30 flex items-center justify-center">
+                                    <i data-lucide="quote" class="w-4 h-4 text-luxury-gold"></i>
+                                </div>
+                                <div class="flex gap-1 mb-4">
+                                    ${Array(5).fill().map((_, i) => `<i data-lucide="star" class="w-4 h-4 ${i < r.rating ? 'text-luxury-gold fill-current' : 'text-luxury-charcoal'}"></i>`).join('')}
+                                </div>
+                                <p class="text-luxury-silver italic mb-6">"${r.text}"</p>
+                                <div>
+                                    <p class="text-luxury-cream font-medium">${r.name}</p>
+                                    <p class="text-luxury-gold text-sm">${r.role}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="bg-luxury-obsidian border border-white/10 p-8 max-w-2xl mx-auto">
+                        <h3 class="font-serif text-2xl text-luxury-cream text-center mb-2">Skriv ett Omdöme</h3>
+                        <p class="text-luxury-silver text-center mb-6">Din feedback hjälper oss att bli bättre</p>
+                        
+                        <form id="review-form" onsubmit="submitReview(event)" class="space-y-5">
+                            <div>
+                                <label class="text-xs text-luxury-silver uppercase tracking-wider mb-2 block">Ditt betyg</label>
+                                <div class="flex gap-2" id="star-rating">
+                                    ${[1, 2, 3, 4, 5].map(i => `
+                                        <button type="button" onclick="setRating(${i})" class="star-btn w-8 h-8 text-luxury-gold hover:text-luxury-gold transition-colors" data-rating="${i}">
+                                            <i data-lucide="star" class="w-8 h-8 fill-current"></i>
+                                        </button>
+                                    `).join('')}
+                                </div>
+                                <input type="hidden" name="rating" id="rating-input" value="5">
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="text-xs text-luxury-silver uppercase tracking-wider mb-2 block">Namn *</label>
+                                    <input type="text" name="name" required class="w-full bg-luxury-charcoal border border-white/10 text-luxury-cream px-4 py-3 focus:border-luxury-gold/50 focus:outline-none" placeholder="Ditt namn">
+                                </div>
+                                <div>
+                                    <label class="text-xs text-luxury-silver uppercase tracking-wider mb-2 block">Roll (valfritt)</label>
+                                    <input type="text" name="role" class="w-full bg-luxury-charcoal border border-white/10 text-luxury-cream px-4 py-3 focus:border-luxury-gold/50 focus:outline-none" placeholder="t.ex. Företagare">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="text-xs text-luxury-silver uppercase tracking-wider mb-2 block">Ditt omdöme *</label>
+                                <textarea name="text" required rows="4" class="w-full bg-luxury-charcoal border border-white/10 text-luxury-cream px-4 py-3 focus:border-luxury-gold/50 focus:outline-none resize-none" placeholder="Beskriv din upplevelse..."></textarea>
+                            </div>
+                            <button type="submit" id="review-submit-btn" class="w-full btn-gold text-luxury-black py-4 font-semibold uppercase tracking-wider">
+                                Skicka Omdöme
+                            </button>
+                        </form>
+                        <div id="review-message" class="hidden mt-4 p-4 text-center"></div>
+                    </div>
+                </div>
+            </section>
+            `;
+        }
+        
+        function renderTerms() {
+            return `
+            <section class="py-24 bg-luxury-charcoal">
+                <div class="max-w-4xl mx-auto px-6 lg:px-12">
+                    <div class="text-center mb-12">
+                        <span class="text-luxury-gold text-sm uppercase tracking-[0.3em] mb-4 block">Allmänna Villkor & Policy</span>
+                        <h1 class="font-serif text-5xl text-luxury-cream mb-4">Villkor för Sokrates Juristbyrå</h1>
+                        <p class="text-luxury-silver">Senast uppdaterad: 1 januari 2025</p>
+                    </div>
+                    
+                    <div class="space-y-8">
+                        ${[
+                            { title: 'Allmänna Bestämmelser', content: 'Dessa allmänna villkor gäller för alla tjänster som tillhandahålls av Sokrates Juristbyrå AB. Genom att anlita oss accepterar du dessa villkor.' },
+                            { title: 'Bokning och Avbokning', content: 'Bokning är bindande. Avbokning måste ske senast 24 timmar före bokad tid för att undvika debitering. Vid sen avbokning debiteras fullt pris.' },
+                            { title: 'Betalning', content: 'Betalning sker i förskudd vid bokning eller enligt överenskommelse. Vi accepterar Swish, kortbetalning och faktura. Faktura tillkommer en faktureringsavgift på 50 kr.' },
+                            { title: 'GDPR och Personuppgifter (Integritetspolicy)', content: 'Vi behandlar dina personuppgifter i enlighet med GDPR. Dina uppgifter lagras säkert och används endast för att tillhandahålla våra tjänster, kommunicera med dig och uppfylla legala krav. Vi delar aldrig dina uppgifter med tredje part utan ditt uttryckliga medgivande, förutom när det krävs enligt lag.' },
+                            { title: 'Ansvarsbegränsning', content: 'Sokrates Juristbyrå ansvarar för skada som vållas genom fel eller försummelse vid utförandet av uppdraget. Ansvar är dock alltid begränsat till uppdragets värde.' },
+                            { title: 'Sekretess', content: 'All information som du delar med oss behandlas strikt konfidentiellt. Vi följer advokatsamfundets regler om tystnadsplikt.' },
+                        ].map(section => `
+                            <div class="bg-luxury-obsidian border border-white/5 p-6">
+                                <h2 class="font-serif text-xl text-luxury-gold mb-4">${section.title}</h2>
+                                <p class="text-luxury-silver leading-relaxed">${section.content}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="mt-12 text-center bg-luxury-gold/5 border border-luxury-gold/20 p-8">
+                        <h3 class="font-serif text-xl text-luxury-cream mb-4">Har du frågor om våra villkor?</h3>
+                        <p class="text-luxury-silver mb-6">Kontakta oss så hjälper vi dig.</p>
+                        <button onclick="navigate('contact')" class="btn-gold text-luxury-black px-8 py-3 uppercase tracking-wider">Kontakta Oss</button>
+                    </div>
+                </div>
+            </section>
+            `;
+        }
+        
+        // ============== FORM HANDLERS (with Mock API) ==============
+        
+        async function submitContact(e) {
+            e.preventDefault();
+            const btn = document.getElementById('contact-submit-btn');
+            const msgDiv = document.getElementById('contact-message');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="spinner w-5 h-5 inline-block"></span>';
+            btn.disabled = true;
+            
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+        
+            const { error } = await mockApi.saveContact(data);
+            
+            msgDiv.classList.remove('hidden');
+            if (error) {
+                console.error('Mock API error:', error);
+                msgDiv.className = 'mt-4 p-4 text-center bg-red-500/20 text-red-400 border border-red-500/30';
+                msgDiv.textContent = 'Ett fel uppstod. Meddelandet kunde inte skickas.';
+            } else {
+                msgDiv.className = 'mt-4 p-4 text-center bg-luxury-gold/20 text-luxury-gold border border-luxury-gold/30';
+                msgDiv.textContent = "Tack! Ditt meddelande har skickats.";
+                e.target.reset();
+            }
+            
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+        }
+        
+        async function submitBooking(e) {
+            e.preventDefault();
+            const btn = document.getElementById('booking-submit-btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="spinner w-5 h-5 inline-block"></span>';
+            btn.disabled = true;
+
+            try {
+                const formData = new FormData(e.target);
+                const paymentMethodFormValue = formData.get('payment_method');
+
+                const serviceIdMap = { '15': 1, '30': 2, '60': 3 };
+                const serviceId = serviceIdMap[bookingState.duration];
+                if (!serviceId) throw new Error('Ogiltig tjänst vald.');
+
+                const startTime = new Date(`${bookingState.date}T${bookingState.time}:00`).toISOString();
+
+                const createBookingPayload = {
+                    serviceId: serviceId,
+                    startTime: startTime,
+                    customerName: bookingState.name,
+                    customerEmail: bookingState.email,
+                    customerPhone: bookingState.phone,
+                    notes: bookingState.case_description,
+                    communicationMethod: bookingState.communicationMethod,
+                    locationType: bookingState.location,
+                };
+                
+                const { bookingId } = await mockApi.createBooking(createBookingPayload);
+                bookingState.bookingId = bookingId;
+
+                const paymentMethod = paymentMethodFormValue === 'card' ? 'stripe' : paymentMethodFormValue;
+                const createPaymentPayload = {
+                    bookingId: bookingId,
+                    paymentMethod: paymentMethod,
+                };
+
+                const paymentData = await mockApi.createPaymentSession(createPaymentPayload);
+
+                if (paymentMethod === 'stripe' && paymentData.url) {
+                    window.location.href = paymentData.url;
+                } else {
+                    document.querySelector('#main-content').innerHTML = `
+                        <section class="py-24 bg-luxury-charcoal min-h-screen flex items-center">
+                            <div class="max-w-xl mx-auto px-6 text-center">
+                                <div class="w-24 h-24 mx-auto mb-8 bg-luxury-gold rounded-full flex items-center justify-center">
+                                    <i data-lucide="check" class="w-12 h-12 text-luxury-black"></i>
+                                </div>
+                                <h1 class="font-serif text-4xl text-luxury-cream mb-4">Tack för Din Bokning!</h1>
+                                <p class="text-luxury-silver mb-6">Din bokning är mottagen och inväntar betalning. En bekräftelse med betalningsinstruktioner har skickats till din e-post. Vi ses den ${bookingState.date} kl ${bookingState.time}.</p>
+                                <div class="bg-luxury-obsidian border border-luxury-gold/30 p-6 mb-8">
+                                    <p class="text-xs text-luxury-silver uppercase tracking-wider mb-2">Ditt referensnummer</p>
+                                    <p class="font-mono text-xl md:text-2xl text-luxury-gold break-all">${bookingId}</p>
+                                </div>
+                                <button onclick="navigate('home')" class="btn-gold text-luxury-black px-10 py-4 uppercase tracking-wider">Tillbaka till Startsidan</button>
+                            </div>
+                        </section>
+                    `;
+                    lucide.createIcons();
+                }
+
+            } catch (error) {
+                console.error('Bokningsfel:', error);
+                alert('Ett fel uppstod: ' + error.message);
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+        
+        async function submitReview(e) {
+            e.preventDefault();
+            const btn = document.getElementById('review-submit-btn');
+            const msgDiv = document.getElementById('review-message');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="spinner w-5 h-5 inline-block"></span>';
+            btn.disabled = true;
+        
+            const formData = new FormData(e.target);
+            const data = { ...Object.fromEntries(formData), approved: false };
+        
+            const { error } = await mockApi.saveReview(data);
+        
+            msgDiv.classList.remove('hidden');
+            if (error) {
+                console.error('Mock API error:', error);
+                msgDiv.className = 'mt-4 p-4 text-center bg-red-500/20 text-red-400 border border-red-500/30';
+                msgDiv.textContent = 'Ett fel uppstod.';
+            } else {
+                msgDiv.className = 'mt-4 p-4 text-center bg-luxury-gold/20 text-luxury-gold border border-luxury-gold/30';
+                msgDiv.textContent = "Tack! Ditt omdöme har skickats för granskning.";
+                e.target.reset();
+                setRating(5);
+            }
+            
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+        }
+
+        async function submitAskQuestion(e) {
+            e.preventDefault();
+            const btn = document.getElementById('ask-submit-btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="spinner w-5 h-5 inline-block"></span>';
+            btn.disabled = true;
+
+            const data = {
+                package: askQuestionState.package,
+                name: askQuestionState.name,
+                email: askQuestionState.email,
+                message: `[${askQuestionState.category}] ${askQuestionState.message}`,
+                payment_method: askQuestionState.payment_method,
+                attachments: askQuestionState.files ? Array.from(askQuestionState.files).map(f => f.name) : null,
+            };
+
+            const { error } = await mockApi.saveQuestion(data);
+
+            if (error) {
+                console.error('Mock API error:', error);
+                alert("Något gick fel. Vänligen försök igen.");
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            } else {
+                askQuestionState.step = 'success';
+                render();
+            }
+        }
+        
+        // ============== HELPERS ==============
+        function updateBookingState(key, value) {
+            bookingState[key] = value;
+            render();
+        }
+
+        function handleBookingFormInput(key, value) {
+            bookingState[key] = value;
+            // Manually update the next button's state to avoid a full re-render that steals focus.
+            const nextBtn = document.getElementById('booking-next-btn');
+            if (nextBtn && bookingState.step === 4) {
+                const isFormValid = !!bookingState.name && !!bookingState.email && !!bookingState.phone;
+                nextBtn.disabled = !isFormValid;
+            }
+        }
+        
+        function updateBookingStep(step, key, value) {
+            if (key && value) bookingState[key] = value;
+            bookingState.step = step;
+            render();
+        }
+        
+        function nextBookingStep() {
+            if (bookingState.step < 5) {
+                bookingState.step++;
+                render();
+            }
+        }
+        
+        function prevBookingStep() {
+            if (bookingState.step > 1) {
+                bookingState.step--;
+                render();
+            }
+        }
+        
+        function selectDate(date) {
+            bookingState.date = date;
+            render();
+        }
+        
+        function selectTime(time) {
+            bookingState.time = time;
+            render();
+        }
+        
+        function setRating(rating) {
+            document.getElementById('rating-input').value = rating;
+            document.querySelectorAll('.star-btn').forEach((btn, i) => {
+                if (i < rating) {
+                    btn.classList.add('text-luxury-gold');
+                    btn.classList.remove('text-luxury-charcoal');
+                } else {
+                    btn.classList.remove('text-luxury-gold');
+                    btn.classList.add('text-luxury-charcoal');
+                }
+            });
+        }
+
+        function updateAskState(key, value) {
+            askQuestionState[key] = value;
+            // Manually update the next button's state for inputs on step 2,
+            // avoiding a full render() which was causing input focus loss.
+            if (askQuestionState.step === 2) {
+                const nextBtn = document.getElementById('ask-next-btn');
+                if (nextBtn) {
+                    const isFormValid = !!askQuestionState.name && !!askQuestionState.email && !!askQuestionState.message;
+                    nextBtn.disabled = !isFormValid;
+                }
+            }
+        }
+
+        function selectAskPackage(pkg) {
+            askQuestionState.package = pkg;
+            askQuestionState.step = 2;
+            render();
+        }
+
+        function nextAskStep() {
+            if (askQuestionState.step < 3) {
+                askQuestionState.step++;
+                render();
+            }
+        }
+
+        function prevAskStep() {
+            if (askQuestionState.step > 1) {
+                askQuestionState.step--;
+                render();
+            }
+        }
+
+        function handleFileUpload(files) {
+            askQuestionState.files = files;
+            const fileListContainer = document.getElementById('file-list');
+            fileListContainer.innerHTML = '';
+            if (files) {
+                for(const file of files) {
+                    const fileItem = document.createElement('div');
+                    fileItem.className = 'flex items-center justify-between bg-luxury-charcoal p-2 mt-2 text-sm text-luxury-silver';
+                    fileItem.textContent = file.name;
+                    fileListContainer.appendChild(fileItem);
+                }
+            }
+        }
+        
+        // ============== ROUTING & INITIALIZATION ==============
+        function navigate(page) {
+            window.location.hash = page;
+        }
+
+        function routeHandler() {
+            const page = window.location.hash.substring(1) || 'home';
+            currentPage = page;
+            render();
+            window.scrollTo(0, 0);
+             // Close mobile menu if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            if(mobileMenu) mobileMenu.classList.add('hidden');
+        }
+        
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+        
+        // Set up router
+        window.addEventListener('hashchange', routeHandler);
+        
+        // Initial page load
+        document.addEventListener('DOMContentLoaded', routeHandler);
+
+    </script>
+</body>
+</html>
